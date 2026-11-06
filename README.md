@@ -25,6 +25,7 @@ explaining the exercises and how to run them.
 | --- | --- |
 | [math/linear_algebra](math/linear_algebra/) | Vectors, matrices, and NumPy operations |
 | [math/plotting](math/plotting/) | Charts and data visualisation with Matplotlib |
+| [math/probability](math/probability/) | Poisson, exponential, normal, and binomial distributions |
 | [pipeline/pandas](pipeline/pandas/) | Loading, selecting, and transforming data with pandas |
 
 Task files use the names given in the project brief, such as
