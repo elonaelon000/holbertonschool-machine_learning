@@ -31,7 +31,7 @@ def expectation_maximization(X, k, iterations=1000, tol=1e-5, verbose=False):
     if g is None:
         return failure
     if verbose:
-        print(f"Log Likelihood after 0 iterations: {log_l:.5f}")
+        print(f"Log Likelihood after 0 iterations: {round(log_l, 5)}")
 
     for i in range(1, iterations + 1):
         old_l = log_l
@@ -44,7 +44,7 @@ def expectation_maximization(X, k, iterations=1000, tol=1e-5, verbose=False):
 
         converged = abs(log_l - old_l) <= tol
         if verbose and (i % 10 == 0 or i == iterations or converged):
-            print(f"Log Likelihood after {i} iterations: {log_l:.5f}")
+            print(f"Log Likelihood after {i} iterations: {round(log_l, 5)}")
         if converged:
             break
 
