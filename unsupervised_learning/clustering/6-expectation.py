@@ -23,7 +23,9 @@ def expectation(X, pi, m, S):
         return None, None
 
     try:
-        if np.any(pi < 0) or not np.isclose(np.sum(pi), 1):
+        if np.any((pi < 0) | (pi > 1)):
+            return None, None
+        if not np.isclose(np.sum(pi), 1):
             return None, None
 
         g = np.zeros((k, n))

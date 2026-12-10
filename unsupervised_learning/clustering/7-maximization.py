@@ -17,7 +17,9 @@ def maximization(X, g):
         return None, None, None
 
     try:
-        if np.any(g < 0) or not np.allclose(np.sum(g, axis=0), 1):
+        if np.any((g < 0) | (g > 1)):
+            return None, None, None
+        if not np.allclose(np.sum(g, axis=0), 1):
             return None, None, None
 
         N = np.sum(g, axis=1)
