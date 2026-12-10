@@ -27,8 +27,8 @@ def BIC(X, kmin=1, kmax=None, iterations=1000, tol=1e-5, verbose=False):
     if type(verbose) is not bool:
         return failure
 
-    l = np.zeros(kmax - kmin + 1)
-    b = np.zeros_like(l)
+    likelihoods = np.zeros(kmax - kmin + 1)
+    b = np.zeros_like(likelihoods)
     best_k = None
     best_result = None
     best_bic = np.inf
@@ -40,11 +40,11 @@ def BIC(X, kmin=1, kmax=None, iterations=1000, tol=1e-5, verbose=False):
         if pi is None or likelihood is None:
             return failure
         p = (k - 1) + k * d + k * d * (d + 1) // 2
-        l[i] = likelihood
+        likelihoods[i] = likelihood
         b[i] = p * np.log(n) - 2 * likelihood
         if b[i] < best_bic:
             best_bic = b[i]
             best_k = k
             best_result = (pi, m, S)
 
-    return best_k, best_result, l, b
+    return best_k, best_result, likelihoods, b

@@ -27,25 +27,25 @@ def expectation_maximization(X, k, iterations=1000, tol=1e-5, verbose=False):
     if pi is None:
         return failure
 
-    g, l = expectation(X, pi, m, S)
+    g, log_l = expectation(X, pi, m, S)
     if g is None:
         return failure
     if verbose:
-        print(f"Log Likelihood after 0 iterations: {l:.5f}")
+        print(f"Log Likelihood after 0 iterations: {log_l:.5f}")
 
     for i in range(1, iterations + 1):
-        old_l = l
+        old_l = log_l
         pi, m, S = maximization(X, g)
         if pi is None:
             return failure
-        g, l = expectation(X, pi, m, S)
+        g, log_l = expectation(X, pi, m, S)
         if g is None:
             return failure
 
-        converged = abs(l - old_l) <= tol
+        converged = abs(log_l - old_l) <= tol
         if verbose and (i % 10 == 0 or i == iterations or converged):
-            print(f"Log Likelihood after {i} iterations: {l:.5f}")
+            print(f"Log Likelihood after {i} iterations: {log_l:.5f}")
         if converged:
             break
 
-    return pi, m, S, g, l
+    return pi, m, S, g, log_l
